@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "elytraswap",
+	"version": "${version}",
+	"name": "Elytra Swap",
+	"description": "Меняет нагрудник и элитры, а также бьёт копьём из хотбара по клавише.",
+	"authors": [
+		"MultiTool"
+	],
+	"license": "MIT",
+	"icon": "assets/elytraswap/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.elytraswap.ElytraSwapClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-key-mapping-api-v1": "*"
+	}
+}
