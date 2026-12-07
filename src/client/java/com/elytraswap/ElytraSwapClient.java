@@ -32,7 +32,6 @@ public class ElytraSwapClient implements ClientModInitializer {
 
 	private enum SpearState {
 		IDLE,
-		CHARGING,
 		RELEASED
 	}
 
@@ -42,7 +41,6 @@ public class ElytraSwapClient implements ClientModInitializer {
 	private static SpearState spearState = SpearState.IDLE;
 	private static int spearPreviousSlot = -1;
 	private static int spearDelay;
-	private static int spearWait;
 
 	@Override
 	public void onInitializeClient() {
@@ -136,9 +134,10 @@ public class ElytraSwapClient implements ClientModInitializer {
 			selectSlot(player, target);
 		}
 
-		spearState = SpearState.CHARGING;
-		spearDelay = 1;
-		spearWait = 0;
+		jab(mc, player);
+
+		spearState = SpearState.RELEASED;
+		spearDelay = 2;
 	}
 
 	private static void tickSpear(Minecraft mc) {
@@ -156,25 +155,6 @@ public class ElytraSwapClient implements ClientModInitializer {
 
 		if (spearDelay > 0) {
 			spearDelay--;
-			return;
-		}
-
-		if (spearState == SpearState.CHARGING) {
-			ItemStack stack = player.getMainHandItem();
-
-			if (!player.cannotAttackWithItem(stack, 0)) {
-				jab(mc, player);
-				spearState = SpearState.RELEASED;
-				spearDelay = 1;
-				return;
-			}
-
-			if (++spearWait > 60) {
-				LOGGER.info("[elytraswap] attack charge not ready, giving up");
-				spearState = SpearState.RELEASED;
-				spearDelay = 1;
-			}
-
 			return;
 		}
 
